@@ -1,0 +1,24 @@
+# .NET 构建产物
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# 发布 / 临时产物（exe/ 为发布产物，仅作为 GitHub Release 资产，不进源码库）
+exe/
+exe-fd/
+publish-tmp/
+publish/
+打包完成/
+*.old.exe
+
+# 第三方二进制（PresentMon 由用户自行下载后放入，不入源码库）
+PresentMon*.exe
+
+# 本机 Agent 工作记忆（不提交到仓库）
+.workbuddy/
+
+# IDE
+*.userprefs
+*.DotSettings

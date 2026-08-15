@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>PerfOverlay</RootNamespace>
+    <AssemblyName>PerfOverlay</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <!-- 单文件发布时避免生成各语言卫星资源，减小体积 -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- 调试信息内嵌，避免发布目录出现额外 PDB 文件 -->
+    <DebugType>embedded</DebugType>
+    <ApplicationIcon />
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.3" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.8" />
+  </ItemGroup>
+
+  <!-- 若仓库内提供了官方 PresentMon.exe，则自动随构建/发布一起打包，
+       使应用开箱即用真实帧率（商用级精度，对标微星小飞机 / RTSS）。
+       放置约定：PerfOverlay/PresentMon/PresentMon.exe  或  仓库根/tools/PresentMon.exe -->
+  <ItemGroup>
+    <PresentMonExe Include="$(MSBuildThisFileDirectory)PresentMon\PresentMon.exe" />
+    <PresentMonExe Include="$(MSBuildThisFileDirectory)..\tools\PresentMon.exe" />
+  </ItemGroup>
+  <Target Name="IncludePresentMonOnBuild" AfterTargets="Build">
+    <Copy SourceFiles="@(PresentMonExe)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true"
+          Condition="Exists('%(_PresentMonExe.Identity)')" />
+  </Target>
+  <Target Name="IncludePresentMonOnPublish" AfterTargets="Publish">
+    <Copy SourceFiles="@(PresentMonExe)" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true"
+          Condition="Exists('%(_PresentMonExe.Identity)')" />
+  </Target>
+
+</Project>
